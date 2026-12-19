@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>수락중학교 AI·에듀테크 활용 약속 · 약속 뽑기 자판기</title>
+    <meta
+      name="description"
+      content="수락중학교 AI·에듀테크 활용 약속 - 5대 핵심 가치 캡슐 배지 5개를 모아 나만의 다짐서를 완성하세요"
+    />
+    <meta property="og:title" content="수락중학교 AI·에듀테크 활용 약속" />
+    <meta
+      property="og:description"
+      content="수락중학교 AI·에듀테크 활용 약속 - 5대 핵심 가치 캡슐 배지 5개를 모아 나만의 다짐서를 완성하세요"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jua&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-screen="start">
+    <div class="bg-scene" aria-hidden="true">
+      <div class="bg-scene-frame">
+        <img src="assets/vending_bg.jpg" alt="" class="bg-scene-img" />
+        <div class="bg-scene-veil"></div>
+      </div>
+    </div>
+
+    <!-- 시작 화면 자판기 유리창 위에 정확히 얹히는 5개 캡슐 자리 (배경 그림과 같은 16:9 좌표계) -->
+    <div class="vm-window-layer" id="vm-window-layer" aria-label="5대 핵심 가치 선택">
+      <div class="vm-window-frame">
+        <div class="vm-window-box">
+          <div class="capsule-grid" id="capsule-grid"></div>
+          <p class="ai-caption vm-badge-credit">배지 그림: 생성형 AI로 제작</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-stage">
+      <!-- 상단 1줄 바 -->
+      <header class="top-bar">
+        <button type="button" class="brand-btn" id="btn-home-brand" aria-label="시작 화면으로">
+          약속 뽑기 자판기
+        </button>
+
+        <div class="header-progress" id="header-progress" aria-live="polite">
+          중학교 AI·에듀테크 활용 약속
+        </div>
+
+        <button type="button" class="clay-btn clay-btn-sm clay-btn-ghost" id="btn-top-action">
+          처음부터
+        </button>
+      </header>
+
+      <!-- 한 번에 한 화면만 표시되는 메인 무대 -->
+      <main class="screen-host" id="screen-host" aria-live="polite">
+        <!-- 1. 시작: 약속 뽑기 자판기 로비 -->
+        <section class="screen active" id="screen-start" data-screen="start">
+          <div class="start-shell">
+            <p class="source-banner" id="start-source-banner">
+              서울특별시교육청 「AI·에듀테크 공교육 도입 및 활용 가이드라인」을 바탕으로 만들었습니다.
+            </p>
+            <div class="start-layout-overlay">
+              <div class="start-copy start-copy-card">
+                <div class="school-row">
+                  <div class="emblem-slot" id="start-emblem-slot" aria-label="학교 교표 자리">교표</div>
+                  <p class="eyebrow-text" id="start-school-name">수락중학교</p>
+                </div>
+                <h1 class="hero-title" id="start-hero-title">
+                  AI·에듀테크 활용 약속<br />
+                  약속 뽑기 자판기
+                </h1>
+                <p class="hero-desc">
+                  가운데 자판기의 가치 캡슐을 눌러 설명과 약속 체크를 마치고,
+                  배지 5개를 모아 다짐서를 내려받아 보세요.
+                </p>
+                <div class="hero-actions">
+                  <button type="button" class="clay-btn clay-btn-primary clay-btn-lg" id="btn-start-next">
+                    첫 캡슐 뽑기
+                  </button>
+                  <button
+                    type="button"
+                    class="clay-btn clay-btn-mint clay-btn-lg"
+                    id="btn-go-cert-hero"
+                    hidden
+                  >
+                    다짐서 만들기
+                  </button>
+                </div>
+                <p class="privacy-note">
+                  이름, 서명, 진행 상황은 어디에도 저장하거나 보내지 않습니다.
+                </p>
+              </div>
+            </div>
+            <div class="start-bottom-row">
+              <div class="start-bottom-btns">
+                <button type="button" class="clay-btn clay-btn-sm clay-btn-ghost start-sticker-btn" id="btn-open-stickers">
+                  스티커 인쇄
+                </button>
+                <button type="button" class="clay-btn clay-btn-sm clay-btn-ghost start-sticker-btn" id="btn-open-comic-library">
+                  만화 모아보기
+                </button>
+              </div>
+              <p class="start-bg-credit">배경 그림: 생성형 AI로 제작</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 가치-①: 4컷 만화 (한 번에 한 컷, 6초 자동 진행) -->
+        <section class="screen" id="screen-comic" data-screen="comic">
+          <div class="panel-card comic-panel">
+            <div class="comic-head">
+              <h2 class="screen-title comic-title" id="comic-title">주도성</h2>
+            </div>
+
+            <div class="comic-stage" id="comic-stage"></div>
+
+            <div class="comic-progress-wrap" id="comic-progress" aria-label="만화 진행률"></div>
+          </div>
+        </section>
+
+        <!-- 3. 가치-②: 핵심 가치 설명 -->
+        <section class="screen" id="screen-explain" data-screen="explain">
+          <div class="panel-card screen-panel">
+            <div class="panel-head">
+              <div>
+                <p class="step-meta" id="explain-meta">주도성 · 2 / 4단계</p>
+                <h2 class="screen-title" id="explain-title">핵심 가치 알아보기</h2>
+              </div>
+              <div class="step-dots" id="explain-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="explain-layout">
+              <div class="explain-badge-stage" id="explain-badge-stage"></div>
+              <div class="explain-content">
+                <p class="explain-quote" id="explain-quote"></p>
+                <p class="source-caption" id="explain-source"></p>
+                <div class="explain-guide-box">
+                  <p class="guide-title">이번 가치의 약속 (3개)</p>
+                  <ul class="guide-list" id="explain-stage-list"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-foot">
+              <button type="button" class="clay-btn clay-btn-ghost" id="btn-explain-prev">
+                만화 다시 보기
+              </button>
+              <button type="button" class="clay-btn clay-btn-primary" id="btn-explain-next">
+                상황 미션 보기
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 가치-③: 상황 미션 (자리 표시) -->
+        <section class="screen" id="screen-mission" data-screen="mission">
+          <div class="panel-card screen-panel">
+            <div class="panel-head">
+              <div>
+                <p class="step-meta" id="mission-meta">주도성 · 3 / 4단계</p>
+                <h2 class="screen-title" id="mission-title">상황 미션</h2>
+              </div>
+              <div class="step-dots" id="mission-dots" aria-hidden="true"></div>
+            </div>
+
+            <div class="mission-placeholder" id="mission-placeholder">
+              <div class="mission-icon-wrap" id="mission-icon-wrap" aria-hidden="true"></div>
+              <h3 class="mission-sub">상황 미션이 들어갈 자리입니다</h3>
+              <p class="mission-desc" id="mission-desc"></p>
+              <p class="source-caption" id="mission-source">
+                추후 발췌본에 근거한 활동 문항과 선택지를 이곳에 넣을 수 있습니다.
+              </p>
+              <div class="mission-slot-row" aria-hidden="true">
+                <div class="mission-slot-bar">선택지 A 자리</div>
+                <div class="mission-slot-bar">선택지 B 자리</div>
+              </div>
+            </div>
+
+            <div class="panel-foot">
+              <button type="button" class="clay-btn clay-btn-ghost" id="btn-mission-prev">
+                설명 다시 보기
+              </button>
+              <button type="button" class="clay-btn clay-btn-primary" id="btn-mission-next">
+                약속 체크하기
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. 가치-④: 약속 체크 (가치별 3개) -->
+        <section class="screen" id="screen-pledge" data-screen="pledge">
+          <div class="panel-card screen-panel">
+            <div class="panel-head">
+              <div>
+                <p class="step-meta" id="pledge-meta">주도성 · 4 / 4단계</p>
+                <h2 class="screen-title" id="pledge-title">약속하고 배지 받기</h2>
+              </div>
+              <p class="pledge-counter" id="pledge-counter">0 / 3 완료</p>
+            </div>
+
+            <div class="pledge-list" id="pledge-list"></div>
+
+            <div class="panel-foot">
+              <button type="button" class="clay-btn clay-btn-ghost" id="btn-pledge-prev">
+                미션 다시 보기
+              </button>
+              <div class="foot-right">
+                <span class="foot-hint" id="pledge-hint">3가지 약속을 띄어쓰기와 마침표까지 그대로 입력해 주세요.</span>
+                <button
+                  type="button"
+                  class="clay-btn clay-btn-primary"
+                  id="btn-pledge-next"
+                  disabled
+                >
+                  배지 뽑기
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 가치-⑤: 배지 획득 (반짝 슬롯 연출) -->
+        <section class="screen" id="screen-badge" data-screen="badge">
+          <div class="panel-card screen-panel badge-panel">
+            <div class="slot-stage">
+              <div class="slot-lights" id="slot-lights" aria-hidden="true">
+                <span class="slot-bulb"></span>
+                <span class="slot-bulb"></span>
+                <span class="slot-bulb"></span>
+                <span class="slot-bulb"></span>
+                <span class="slot-bulb"></span>
+              </div>
+
+              <div class="slot-window" id="slot-window">
+                <div class="slot-capsule-drop" id="slot-capsule-drop"></div>
+                <div class="slot-reveal" id="slot-reveal">
+                  <div class="reveal-sparkles" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="reveal-badge-icon" id="reveal-badge-icon"></div>
+                  <p class="ai-caption" id="reveal-ai-caption" hidden>배지 그림: 생성형 AI로 제작</p>
+                  <p class="reveal-kicker" id="reveal-kicker">투입구에서 캡슐을 뽑는 중...</p>
+                  <h2 class="reveal-title" id="reveal-title">잠시만 기다려 주세요</h2>
+                  <p class="reveal-sub" id="reveal-sub"></p>
+                </div>
+              </div>
+
+              <div class="badge-actions" id="badge-actions">
+                <button type="button" class="clay-btn clay-btn-ghost" data-nav="start">
+                  자판기로 돌아가기
+                </button>
+                <button type="button" class="clay-btn clay-btn-primary" id="btn-badge-continue">
+                  다음 가치 선택
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. 마무리: 다짐서 (영수증 + 포토카드 세트형) -->
+        <section class="screen" id="screen-certificate" data-screen="certificate">
+          <div class="cert-layout">
+            <!-- 왼쪽: 약속 영수증 (다짐 문구 + 가치별 15가지 약속 전체) -->
+            <article class="receipt-card" aria-label="약속 영수증">
+              <div class="receipt-head">
+                <p class="receipt-kicker">AI·에듀테크 활용 약속 영수증</p>
+                <h2 class="receipt-title">나의 15가지 약속</h2>
+                <p class="receipt-statement" id="receipt-statement"></p>
+              </div>
+              <div class="receipt-divider" aria-hidden="true"></div>
+              <div class="receipt-groups" id="receipt-groups"></div>
+              <div class="receipt-foot">
+                <span id="receipt-source-foot"></span>
+              </div>
+            </article>
+
+            <!-- 오른쪽: 기념 포토카드 (교표 + 배지 5개 + 날짜 + 이름 + 서명 + PNG 내려받기) -->
+            <section class="photocard" aria-label="기념 포토카드">
+              <div class="pc-head">
+                <div class="pc-head-top">
+                  <div class="emblem-slot emblem-slot-sm" id="pc-emblem-slot" aria-label="학교 교표 자리">교표</div>
+                  <p class="pc-kicker" id="pc-school-name">수락중학교</p>
+                </div>
+                <h2 class="pc-title" id="pc-title">AI·에듀테크 활용 약속</h2>
+                <p class="pc-date" id="pc-date"></p>
+              </div>
+
+              <div class="pc-badges-wrap">
+                <div class="pc-badges" id="pc-badges" aria-label="모은 배지 5개"></div>
+                <p class="ai-caption">배지 그림: 생성형 AI로 제작</p>
+              </div>
+
+              <div class="pc-inputs">
+                <div class="pc-identity-row">
+                  <label class="pc-field pc-field-sm" for="input-student-grade">
+                    <span class="pc-label">학년</span>
+                    <input
+                      id="input-student-grade"
+                      type="text"
+                      inputmode="numeric"
+                      class="clay-input pc-input-center"
+                      maxlength="2"
+                      placeholder="예: 2"
+                      autocomplete="off"
+                    />
+                  </label>
+                  <label class="pc-field pc-field-sm" for="input-student-class">
+                    <span class="pc-label">반</span>
+                    <input
+                      id="input-student-class"
+                      type="text"
+                      inputmode="numeric"
+                      class="clay-input pc-input-center"
+                      maxlength="2"
+                      placeholder="예: 1"
+                      autocomplete="off"
+                    />
+                  </label>
+                  <label class="pc-field pc-field-name" for="input-student-name">
+                    <span class="pc-label">이름</span>
+                    <input
+                      id="input-student-name"
+                      type="text"
+                      class="clay-input"
+                      maxlength="16"
+                      placeholder="홍길동"
+                      autocomplete="off"
+                    />
+                  </label>
+                </div>
+
+                <div class="pc-field">
+                  <div class="pc-label-row">
+                    <span class="pc-label">서명</span>
+                    <button type="button" class="text-link-btn" id="btn-clear-sig">
+                      서명 지우기
+                    </button>
+                  </div>
+                  <div class="sig-box">
+                    <canvas id="sig-canvas" width="520" height="128" aria-label="서명 입력 칸"></canvas>
+                    <span class="sig-placeholder" id="sig-placeholder">여기에 마우스나 손가락으로 서명해 주세요</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pc-actions">
+                <p class="pc-privacy">이름과 서명은 기기 밖으로 보내거나 저장하지 않습니다.</p>
+                <div class="pc-btn-row">
+                  <button type="button" class="clay-btn clay-btn-ghost" data-nav="start">
+                    자판기로
+                  </button>
+                  <button type="button" class="clay-btn clay-btn-primary" id="btn-download-png">
+                    PNG로 내려받기
+                  </button>
+                </div>
+              </div>
+              <p class="download-feedback" id="download-feedback" aria-live="polite"></p>
+            </section>
+          </div>
+        </section>
+
+        <!-- 8. 교사용: 인쇄용 스티커 2종 -->
+        <section class="screen" id="screen-stickers" data-screen="stickers">
+          <div class="panel-card stickers-panel">
+            <div class="panel-head">
+              <div>
+                <p class="step-meta">인쇄 및 내려받기</p>
+                <h2 class="screen-title">스티커 인쇄</h2>
+              </div>
+              <div class="stickers-actions">
+                <button type="button" class="clay-btn clay-btn-mint" id="btn-print-stickers">
+                  인쇄
+                </button>
+                <button type="button" class="clay-btn clay-btn-primary" id="btn-save-stickers-png">
+                  PNG로 저장
+                </button>
+              </div>
+            </div>
+
+            <div class="stickers-grid">
+              <article class="sticker-preview-card" aria-label="디벗 부착용 이름표 미리보기">
+                <div class="sticker-card-head">
+                  <h3 class="sticker-card-title">1. 디벗 부착용 이름표</h3>
+                  <span class="sticker-card-sub">디벗 뒷면 가로형 · A4 인쇄 시 4장 배치</span>
+                </div>
+                <div class="sticker-canvas-wrap sticker-canvas-wide">
+                  <canvas
+                    id="canvas-nametag"
+                    width="1600"
+                    height="520"
+                    aria-label="디벗 부착용 이름표 스티커"
+                  ></canvas>
+                </div>
+              </article>
+
+              <article class="sticker-preview-card" aria-label="실천 점검용 스티커 미리보기">
+                <div class="sticker-card-head">
+                  <h3 class="sticker-card-title">2. 실천 점검용 스티커</h3>
+                  <span class="sticker-card-sub">배지 5종 × 6줄 (30개) · A4 한 장</span>
+                </div>
+                <div class="sticker-canvas-wrap sticker-canvas-a4">
+                  <canvas
+                    id="canvas-practice"
+                    width="1654"
+                    height="2339"
+                    aria-label="실천 점검용 스티커 A4 시트"
+                  ></canvas>
+                </div>
+              </article>
+            </div>
+
+            <div class="panel-foot">
+              <button type="button" class="clay-btn clay-btn-ghost" data-nav="start">
+                자판기로
+              </button>
+              <span class="foot-hint stickers-feedback" id="stickers-feedback" aria-live="polite">
+                인쇄하면 1쪽 이름표 4장, 2쪽 실천 점검용 스티커 1장으로 출력됩니다.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. 만화 모아보기 (학생 배지 진행과 무관) -->
+        <section class="screen" id="screen-comic-library" data-screen="comic-library">
+          <div class="panel-card comic-lib-panel">
+            <div class="panel-head">
+              <div>
+                <p class="step-meta">5대 핵심 가치 4컷 만화</p>
+                <h2 class="screen-title">만화 모아보기</h2>
+              </div>
+              <span class="foot-hint">보고 싶은 만화를 고르면 바로 재생됩니다.</span>
+            </div>
+
+            <div class="comic-lib-body">
+              <div class="comic-lib-grid" id="comic-lib-grid"></div>
+              <p class="ai-caption comic-lib-credit">만화 그림: 생성형 AI로 제작</p>
+            </div>
+
+            <div class="panel-foot">
+              <button type="button" class="clay-btn clay-btn-ghost" data-nav="start">
+                자판기로
+              </button>
+              <span class="foot-hint">모아보기로 시청해도 배지 진행 상황에는 영향을 주지 않습니다.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 고정 하단 클레이 선반 (5칸) -->
+      <footer class="badge-shelf" id="badge-shelf" aria-label="모은 배지 선반">
+        <div class="shelf-info">
+          <span class="shelf-label">모은 배지 선반</span>
+          <span class="shelf-count" id="shelf-count">0 / 5</span>
+        </div>
+
+        <div class="shelf-slots" id="shelf-slots"></div>
+
+        <button
+          type="button"
+          class="clay-btn clay-btn-mint shelf-cert-btn"
+          id="btn-shelf-cert"
+          disabled
+        >
+          다짐서 보기
+        </button>
+      </footer>
+    </div>
+
+    <!-- A4 인쇄 전용 영역 (화면에서는 숨김) -->
+    <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
