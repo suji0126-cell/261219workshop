@@ -167,14 +167,16 @@ body[data-screen='start'] .vm-window-layer {
   height: 100dvh;
   margin: 0 auto;
   padding: clamp(10px, 1.5vh, 18px) clamp(16px, 2.2vw, 32px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(8px, 1.2vh, 14px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(128px, 11.4vw, 162px);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(8px, 1.2vh, 14px) clamp(10px, 1.3vw, 18px);
 }
 
 /* 상단 1줄 바 */
 .top-bar {
-  flex: 0 0 auto;
+  grid-column: 1 / -1;
+  grid-row: 1;
   height: clamp(44px, 6vh, 56px);
   display: flex;
   align-items: center;
@@ -295,9 +297,18 @@ body[data-screen='start'] .vm-window-layer {
 
 /* 메인 화면 컨테이너 */
 .screen-host {
-  flex: 1 1 0;
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
   min-height: 0;
   position: relative;
+}
+
+body[data-screen='start'] .screen-host,
+body[data-screen='stickers'] .screen-host,
+body[data-screen='comic-library'] .screen-host,
+body[data-screen='mission-library'] .screen-host {
+  grid-column: 1 / -1;
 }
 
 .screen {
@@ -679,12 +690,8 @@ body[data-screen='start'] .vm-window-layer {
   color: var(--text-main);
 }
 
-/* 얻지 못한 배지는 흑백으로 표시 */
-.capsule-btn:not(.collected) .capsule-orb {
-  filter: grayscale(100%);
-  opacity: 0.78;
-}
-
+/* 자판기 안 배지는 항상 컬러로 표시 */
+.capsule-btn:not(.collected) .capsule-orb,
 .capsule-btn.collected .capsule-orb {
   filter: none;
   opacity: 1;
@@ -2571,38 +2578,95 @@ body[data-screen='start'] .vm-window-layer {
 }
 
 /* =====================================================
-   고정 하단 클레이 선반 (5칸)
+   고정 오른쪽 클레이 선반 (5칸)
 ===================================================== */
 .badge-shelf {
-  flex: 0 0 auto;
-  height: clamp(66px, 9.6vh, 84px);
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 0;
+  width: 100%;
   border-radius: 26px;
   background: linear-gradient(180deg, rgba(255, 253, 251, 0.9) 0%, rgba(255, 240, 234, 0.9) 100%);
   backdrop-filter: blur(8px);
-  padding: 0 clamp(16px, 2vw, 26px);
+  padding: clamp(12px, 1.8vh, 18px) clamp(10px, 0.9vw, 14px);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 1.8vw, 24px);
+  gap: clamp(8px, 1.2vh, 12px);
   box-shadow: var(--clay-shadow);
+  position: relative;
+  z-index: 4;
+}
+
+body[data-screen='start'] .badge-shelf {
+  justify-self: end;
+  align-self: center;
+  width: clamp(256px, 24vw, 340px);
+  min-height: clamp(276px, 40vh, 360px);
+  max-height: calc(100% - 88px);
+  margin-right: clamp(4px, 0.8vw, 12px);
+  padding: clamp(16px, 2.4vh, 26px) clamp(16px, 1.8vw, 24px);
+  border-radius: 28px;
+  background: rgba(255, 253, 251, 0.88);
+  backdrop-filter: blur(10px);
+  gap: clamp(10px, 1.5vh, 16px);
+}
+
+body[data-screen='start'] .shelf-label {
+  font-size: clamp(1.08rem, 1.38vw, 1.28rem);
+}
+
+body[data-screen='start'] .shelf-count {
+  font-size: clamp(0.84rem, 1vw, 0.96rem);
+}
+
+body[data-screen='start'] .shelf-slots {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: clamp(10px, 1.5vh, 16px) clamp(8px, 0.9vw, 14px);
+}
+
+body[data-screen='start'] .shelf-slot {
+  width: calc(33.33% - 10px);
+  gap: 4px;
+}
+
+body[data-screen='start'] .slot-well {
+  width: clamp(54px, 7.6vh, 72px);
+  height: clamp(54px, 7.6vh, 72px);
+}
+
+body[data-screen='start'] .slot-name {
+  font-size: clamp(0.82rem, 0.98vw, 0.94rem);
+}
+
+body[data-screen='start'] .shelf-cert-btn {
+  padding: clamp(11px, 1.4vh, 14px) 16px;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
 }
 
 .shelf-info {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 2px;
   flex-shrink: 0;
 }
 
 .shelf-label {
   font-family: var(--font-display);
-  font-size: clamp(0.92rem, 1.15vw, 1.08rem);
+  font-size: clamp(0.88rem, 1.05vw, 1.02rem);
   color: var(--text-main);
-  line-height: 1.1;
+  line-height: 1.15;
+  word-break: keep-all;
 }
 
 .shelf-count {
-  font-size: clamp(0.76rem, 0.92vw, 0.86rem);
+  font-size: clamp(0.76rem, 0.9vw, 0.86rem);
   font-weight: 700;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -2610,30 +2674,34 @@ body[data-screen='start'] .vm-window-layer {
 
 .shelf-slots {
   flex: 1 1 0;
-  min-width: 0;
+  min-height: 0;
+  width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 1.8vw, 22px);
+  justify-content: space-evenly;
+  gap: clamp(4px, 0.8vh, 8px);
 }
 
 .shelf-slot {
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 2px 4px;
+  width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .shelf-slot:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.04);
 }
 
 .slot-well {
-  width: clamp(46px, 6.6vh, 58px);
-  height: clamp(46px, 6.6vh, 58px);
+  width: clamp(44px, 7.2vh, 62px);
+  height: clamp(44px, 7.2vh, 62px);
   border-radius: 0;
   background: transparent;
   filter: grayscale(100%);
@@ -2682,9 +2750,10 @@ body[data-screen='start'] .vm-window-layer {
 
 .slot-name {
   font-family: var(--font-display);
-  font-size: clamp(0.84rem, 1vw, 0.96rem);
+  font-size: clamp(0.78rem, 0.92vw, 0.9rem);
   color: var(--text-subtle);
   white-space: nowrap;
+  line-height: 1.1;
 }
 
 .shelf-slot.earned .slot-name {
@@ -2693,11 +2762,15 @@ body[data-screen='start'] .vm-window-layer {
 
 .shelf-cert-btn {
   flex-shrink: 0;
+  width: 100%;
+  padding: clamp(8px, 1.1vh, 11px) 8px;
+  font-size: clamp(0.84rem, 0.98vw, 0.96rem);
 }
 
 @media (max-width: 1080px) {
-  .slot-name {
-    display: none;
+  .slot-well {
+    width: clamp(38px, 6.2vh, 48px);
+    height: clamp(38px, 6.2vh, 48px);
   }
 }
 

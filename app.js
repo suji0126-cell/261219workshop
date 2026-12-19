@@ -1354,7 +1354,7 @@
       kicker.textContent = `${value.order}번째 캡슐 배지 획득!`;
       title.textContent = `${value.name} 배지를 얻었어요!`;
       sub.textContent = remaining
-        ? `하단 선반에 저장되었어요. 남은 배지 ${VALUES.length - state.collected.size}개!`
+        ? `오른쪽 선반에 저장되었어요. 남은 배지 ${VALUES.length - state.collected.size}개!`
         : '배지 5개를 모두 모았어요! 이제 다짐서를 완성해 보세요.';
 
       continueBtn.textContent = remaining ? `${remaining.name} 도전하기` : '다짐서 만들기';
