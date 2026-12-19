@@ -109,6 +109,9 @@
                 <button type="button" class="clay-btn clay-btn-sm clay-btn-ghost start-sticker-btn" id="btn-open-comic-library">
                   만화 모아보기
                 </button>
+                <button type="button" class="clay-btn clay-btn-sm clay-btn-ghost start-sticker-btn" id="btn-open-mission-library">
+                  미션 모아보기
+                </button>
               </div>
               <p class="start-bg-credit">배경 그림: 생성형 AI로 제작</p>
             </div>
@@ -162,36 +165,45 @@
           </div>
         </section>
 
-        <!-- 4. 가치-③: 상황 미션 (자리 표시) -->
+        <!-- 4. 가치-③: 상황 미션 -->
         <section class="screen" id="screen-mission" data-screen="mission">
-          <div class="panel-card screen-panel">
-            <div class="panel-head">
-              <div>
-                <p class="step-meta" id="mission-meta">주도성 · 3 / 4단계</p>
-                <h2 class="screen-title" id="mission-title">상황 미션</h2>
+          <div class="panel-card screen-panel mission-panel">
+            <!-- 1. '미션' 꼬리표와 제목 -->
+            <div class="mission-head">
+              <div class="mission-head-left">
+                <span class="mission-tag" id="mission-tag">미션</span>
+                <h2 class="screen-title mission-title" id="mission-title">상황 미션</h2>
               </div>
-              <div class="step-dots" id="mission-dots" aria-hidden="true"></div>
-            </div>
-
-            <div class="mission-placeholder" id="mission-placeholder">
-              <div class="mission-icon-wrap" id="mission-icon-wrap" aria-hidden="true"></div>
-              <h3 class="mission-sub">상황 미션이 들어갈 자리입니다</h3>
-              <p class="mission-desc" id="mission-desc"></p>
-              <p class="source-caption" id="mission-source">
-                추후 발췌본에 근거한 활동 문항과 선택지를 이곳에 넣을 수 있습니다.
-              </p>
-              <div class="mission-slot-row" aria-hidden="true">
-                <div class="mission-slot-bar">선택지 A 자리</div>
-                <div class="mission-slot-bar">선택지 B 자리</div>
+              <div class="mission-head-right">
+                <button type="button" class="clay-btn clay-btn-sm clay-btn-ghost" id="btn-mission-prev">
+                  설명 다시 보기
+                </button>
+                <div class="step-dots" id="mission-dots" aria-hidden="true"></div>
               </div>
             </div>
 
-            <div class="panel-foot">
-              <button type="button" class="clay-btn clay-btn-ghost" id="btn-mission-prev">
-                설명 다시 보기
-              </button>
-              <button type="button" class="clay-btn clay-btn-primary" id="btn-mission-next">
-                약속 체크하기
+            <!-- 2. 상황 한 문장 + 굵고 큰 지시 한 문장 -->
+            <div class="mission-brief">
+              <p class="mission-situation" id="mission-situation"></p>
+              <p class="mission-instruction" id="mission-instruction"></p>
+            </div>
+
+            <!-- 3. 조작 화면: 디벗 화면처럼 보이는 카드 하나 -->
+            <div class="mission-device-card" id="mission-device-card"></div>
+
+            <!-- 4. 결과 칸: 힌트 / 미션 완료! + 배운 점 + [약속 보러 가기] -->
+            <div class="mission-result-bar" id="mission-result-bar" aria-live="polite">
+              <div class="mission-result-copy">
+                <p class="mission-result-title" id="mission-result-title" hidden></p>
+                <p class="mission-result-text" id="mission-result-text"></p>
+              </div>
+              <button
+                type="button"
+                class="clay-btn clay-btn-primary"
+                id="btn-mission-next"
+                disabled
+              >
+                약속 보러 가기
               </button>
             </div>
           </div>
@@ -451,6 +463,31 @@
                 자판기로
               </button>
               <span class="foot-hint">모아보기로 시청해도 배지 진행 상황에는 영향을 주지 않습니다.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. 미션 모아보기 (학생 배지 진행과 무관) -->
+        <section class="screen" id="screen-mission-library" data-screen="mission-library">
+          <div class="panel-card comic-lib-panel">
+            <div class="panel-head">
+              <div>
+                <p class="step-meta">5대 핵심 가치 상황 미션</p>
+                <h2 class="screen-title">미션 모아보기</h2>
+              </div>
+              <span class="foot-hint">해보고 싶은 미션을 고르면 바로 시작합니다.</span>
+            </div>
+
+            <div class="comic-lib-body">
+              <div class="mission-lib-grid" id="mission-lib-grid"></div>
+              <p class="ai-caption comic-lib-credit">배지 그림: 생성형 AI로 제작</p>
+            </div>
+
+            <div class="panel-foot">
+              <button type="button" class="clay-btn clay-btn-ghost" data-nav="start">
+                자판기로
+              </button>
+              <span class="foot-hint">모아보기로 체험해도 배지 진행 상황에는 영향을 주지 않습니다.</span>
             </div>
           </div>
         </section>
